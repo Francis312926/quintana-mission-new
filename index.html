@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Quintana's Mission</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white">
+
+<!-- NAVBAR -->
+<header class="fixed top-0 left-0 w-full z-50 bg-black/60 backdrop-blur-md border-b border-white/10">
+  <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
+
+    <div class="flex items-center gap-3">
+      <img id="logoPreview" src="https://via.placeholder.com/60" class="w-12 h-12 rounded-full border" />
+      <div class="font-bold text-lg">The Quintana's Mission</div>
+    </div>
+
+    <nav class="hidden md:flex gap-6 text-sm">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#mission">MISSION</a>
+      <a href="#vision">VISION</a>
+      <a href="#programs">PROGRAMS</a>
+      <a href="#donate">DONATE</a>
+      <a href="#gallery">GALLERY</a>
+    </nav>
+
+    <button onclick="openLogin()" class="bg-yellow-500 text-black px-4 py-2 rounded-lg font-bold">
+      ADMIN
+    </button>
+
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative h-screen flex items-center justify-start">
+
+  <img id="coverPreview" src="cover.jpg" class="absolute inset-0 w-full h-full object-cover" />
+  <div class="absolute inset-0 bg-black/70"></div>
+
+  <div class="relative max-w-3xl ml-10 md:ml-24">
+    <h1 id="heroTitle" class="text-5xl md:text-7xl font-extrabold">
+      THE <span class="text-yellow-400">QUINTANA'S</span> MISSION
+    </h1>
+
+    <p id="heroSubtitle" class="mt-4 text-lg text-gray-200"></p>
+
+    <button class="mt-6 bg-yellow-500 text-black px-6 py-3 rounded-lg font-bold">
+      LEARN MORE
+    </button>
+  </div>
+
+</section>
+
+<!-- CONTENT -->
+<main class="max-w-6xl mx-auto px-6 py-20 space-y-16">
+
+  <section id="about" class="bg-white text-black p-6 rounded-2xl">
+    <h2 class="text-3xl font-bold mb-3">About Us</h2>
+    <p id="aboutText"></p>
+  </section>
+
+  <section id="mission" class="bg-white text-black p-6 rounded-2xl">
+    <h2 class="text-3xl font-bold mb-3">Mission</h2>
+    <p id="missionText"></p>
+  </section>
+
+  <section id="vision" class="bg-white text-black p-6 rounded-2xl">
+    <h2 class="text-3xl font-bold mb-3">Vision</h2>
+    <p id="visionText"></p>
+  </section>
+
+  <section id="programs" class="bg-white text-black p-6 rounded-2xl">
+    <h2 class="text-3xl font-bold mb-3">Programs</h2>
+    <div id="programText"></div>
+  </section>
+
+  <section id="donate" class="bg-yellow-50 text-black p-6 rounded-2xl text-center">
+    <h2 class="text-3xl font-bold mb-3">Support Our Mission</h2>
+    <p id="donationDescription" class="mb-6"></p>
+    <a id="paypalLink" href="#" target="_blank" class="bg-blue-600 text-white px-6 py-3 rounded-lg">
+      Donate with PayPal
+    </a>
+  </section>
+
+  <section id="gallery" class="text-black bg-white p-6 rounded-2xl">
+    <h2 class="text-3xl font-bold mb-3">Gallery</h2>
+    <div id="galleryContainer" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+  </section>
+
+</main>
+
+<!-- LOGIN -->
+<div id="loginModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center">
+  <div class="bg-white text-black p-6 rounded-xl w-96">
+    <h2 class="text-xl font-bold mb-4">Admin Login</h2>
+    <input id="username" class="w-full border p-2 mb-2" placeholder="Username" />
+    <input id="password" type="password" class="w-full border p-2 mb-4" placeholder="Password" />
+    <button onclick="login()" class="w-full bg-black text-white p-2">Login</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="hidden fixed inset-0 bg-white text-black overflow-y-auto p-6 z-50">
+
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold">Admin Panel</h2>
+    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded">
+      Logout
+    </button>
+  </div>
+
+  <div class="grid gap-6">
+
+    <!-- LOGO -->
+    <div class="border p-4 rounded-xl">
+      <h3 class="font-bold text-lg">🟡 Logo Upload</h3>
+      <input type="file" id="logoInput" accept="image/*" class="w-full border p-2">
+      <img id="logoPreviewAdmin" class="w-16 h-16 rounded-full border mt-2">
+    </div>
+
+    <!-- COVER -->
+    <div class="border p-4 rounded-xl">
+      <h3 class="font-bold text-lg">🟢 Cover Upload</h3>
+      <input type="file" id="coverInput" accept="image/*" class="w-full border p-2">
+      <img id="coverPreviewAdmin" class="w-full h-40 object-cover rounded mt-2">
+    </div>
+
+    <!-- GALLERY -->
+    <div class="border p-4 rounded-xl">
+      <h3 class="font-bold text-lg">🔵 Gallery Upload</h3>
+      <input type="file" id="galleryInput" accept="image/*" multiple class="w-full border p-2">
+      <div id="galleryPreviewAdmin" class="grid grid-cols-3 gap-2 mt-2"></div>
+    </div>
+
+    <!-- CONTENT -->
+    <input id="adminHeroTitle" class="border p-2" placeholder="Hero Title" />
+    <textarea id="adminHeroSubtitle" class="border p-2" placeholder="Hero Subtitle"></textarea>
+
+    <textarea id="adminAbout" class="border p-2" placeholder="About"></textarea>
+    <textarea id="adminMission" class="border p-2" placeholder="Mission"></textarea>
+    <textarea id="adminVision" class="border p-2" placeholder="Vision"></textarea>
+    <textarea id="adminPrograms" class="border p-2" placeholder="Programs"></textarea>
+
+    <input id="adminPaypal" class="border p-2" placeholder="PayPal Link" />
+    <textarea id="adminDonationText" class="border p-2" placeholder="Donation Text"></textarea>
+
+    <button onclick="saveContent()" class="bg-green-600 text-white p-3 rounded">
+      Save Changes
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+function openLogin(){
+  document.getElementById('loginModal').classList.remove('hidden');
+}
+
+function login(){
+  if(username.value==='quintana' && password.value==='312926'){
+    loginModal.classList.add('hidden');
+    adminPanel.classList.remove('hidden');
+    loadAdminFields();
+  } else {
+    alert('Wrong');
+  }
+}
+
+function logout(){
+  adminPanel.classList.add('hidden');
+}
+
+/* SAVE */
+function saveContent(){
+
+  localStorage.setItem('heroTitle',adminHeroTitle.value);
+  localStorage.setItem('heroSubtitle',adminHeroSubtitle.value);
+  localStorage.setItem('about',adminAbout.value);
+  localStorage.setItem('mission',adminMission.value);
+  localStorage.setItem('vision',adminVision.value);
+  localStorage.setItem('programs',adminPrograms.value);
+  localStorage.setItem('paypal',adminPaypal.value);
+  localStorage.setItem('donationText',adminDonationText.value);
+
+  // LOGO
+  if (logoInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      localStorage.setItem('logo', e.target.result);
+      document.getElementById('logoPreview').src = e.target.result;
+    };
+    reader.readAsDataURL(logoInput.files[0]);
+  }
+
+  // COVER
+  if (coverInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      localStorage.setItem('cover', e.target.result);
+      document.getElementById('coverPreview').src = e.target.result;
+    };
+    reader.readAsDataURL(coverInput.files[0]);
+  }
+
+  // GALLERY
+  if (galleryInput.files.length > 0) {
+    let images = JSON.parse(localStorage.getItem('gallery') || "[]");
+
+    Array.from(galleryInput.files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        images.push(e.target.result);
+        localStorage.setItem('gallery', JSON.stringify(images));
+        loadGallery();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  loadContent();
+  alert('Saved!');
+}
+
+/* LOAD MAIN */
+function loadContent(){
+
+  heroTitle.innerText = localStorage.getItem('heroTitle') || heroTitle.innerText;
+  heroSubtitle.innerText = localStorage.getItem('heroSubtitle') || '';
+  aboutText.innerText = localStorage.getItem('about') || '';
+  missionText.innerText = localStorage.getItem('mission') || '';
+  visionText.innerText = localStorage.getItem('vision') || '';
+  programText.innerText = localStorage.getItem('programs') || '';
+  paypalLink.href = localStorage.getItem('paypal') || '#';
+  donationDescription.innerText = localStorage.getItem('donationText') || '';
+
+  document.getElementById('logoPreview').src =
+    localStorage.getItem('logo') || document.getElementById('logoPreview').src;
+
+  document.getElementById('coverPreview').src =
+    localStorage.getItem('cover') || document.getElementById('coverPreview').src;
+
+  loadGallery();
+}
+
+/* ADMIN PREVIEW */
+function loadAdminFields(){
+
+  adminHeroTitle.value = localStorage.getItem('heroTitle') || '';
+  adminHeroSubtitle.value = localStorage.getItem('heroSubtitle') || '';
+  adminAbout.value = localStorage.getItem('about') || '';
+  adminMission.value = localStorage.getItem('mission') || '';
+  adminVision.value = localStorage.getItem('vision') || '';
+  adminPrograms.value = localStorage.getItem('programs') || '';
+  adminPaypal.value = localStorage.getItem('paypal') || '';
+  adminDonationText.value = localStorage.getItem('donationText') || '';
+
+  document.getElementById('logoPreviewAdmin').src = localStorage.getItem('logo') || '';
+  document.getElementById('coverPreviewAdmin').src = localStorage.getItem('cover') || '';
+
+  loadGalleryAdmin();
+}
+
+/* GALLERY MAIN */
+function loadGallery(){
+  const container = document.getElementById('galleryContainer');
+  container.innerHTML = '';
+
+  let images = JSON.parse(localStorage.getItem('gallery') || "[]");
+
+  images.forEach(img => {
+    const image = document.createElement('img');
+    image.src = img;
+    image.className = "w-full h-32 object-cover rounded";
+    container.appendChild(image);
+  });
+}
+
+/* GALLERY ADMIN */
+function loadGalleryAdmin(){
+  const box = document.getElementById('galleryPreviewAdmin');
+  box.innerHTML = '';
+
+  let images = JSON.parse(localStorage.getItem('gallery') || "[]");
+
+  images.forEach(img => {
+    const image = document.createElement('img');
+    image.src = img;
+    image.className = "w-full h-20 object-cover rounded";
+    box.appendChild(image);
+  });
+}
+
+loadContent();
+
+</script>
+
+</body>
+</html>
